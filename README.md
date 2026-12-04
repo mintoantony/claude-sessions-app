@@ -32,6 +32,29 @@ Screenshots use sample sessions.
 
 Full access is only allowed for people in the artifact owner's organization.
 
+## Use it outside the organization
+
+Claude only lets an app have full access when the artifact was made in your own organization,
+and it never allows an app with full access to be shared publicly. So instead of installing the
+original, publish your own copy. It is then yours, and full access works.
+
+1. Install the [Claude desktop app](https://claude.ai/download) for Mac or Windows, and
+   [Claude Code](https://code.claude.com).
+2. Get the files: `git clone https://github.com/mintoantony/claude-sessions-app`, or **Code > Download ZIP**
+   on GitHub and unzip it.
+3. Start Claude Code in that folder (`cd claude-sessions-app`, then `claude`) and ask:
+
+   > Publish index.html and the shots folder as a new artifact titled "Claude Sessions", then
+   > declare the desktop capability on it.
+
+   Claude Code needs to be signed in to claude.ai so it can publish artifacts. It replies with
+   your artifact's link.
+4. Open that link in the Claude desktop app, click **Install as app**, then open the app and click
+   **Allow access**.
+
+To update your copy later, pull or download the new files and ask Claude Code to publish them to
+your artifact again. Your app updates, and it asks for full access once more for the new version.
+
 ## What it reads
 
 | Source | For |
