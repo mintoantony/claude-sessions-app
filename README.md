@@ -3,7 +3,9 @@
 A desktop app, built as a Claude artifact, that shows every Claude Code session on this computer
 around the super-boss robot, like the Dashboard in TermHost.
 
-Artifact: https://claude.ai/artifact/CDk8dV3KydzJ62tX2BG64A
+App (for members of the author's organization): https://claude.ai/artifact/CDk8dV3KydzJ62tX2BG64A
+
+About page (public, runs nothing): https://claude.ai/artifact/F9RtSp44bj2MGNhGr3d66E. Its source is `about.html`; publish it as `index.html` with the `shots/` folder.
 
 ![Dashboard](shots/1-dashboard.webp)
 

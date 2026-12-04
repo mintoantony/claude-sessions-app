@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Sessions: About</title>
+<style>
+/* VOICE: the app's own night sky, as a calm product page.
+   IDEA: the install screen of Claude Sessions, open to everyone; it runs nothing.
+   PICTURE: the screenshot gallery, large, under the title.
+   COLOUR and TYPE: TermHost's palette: navy night, cyan, amber, violet, Claude orange; mono labels.
+   LAYOUT: title and two actions, gallery, then features and the two install routes. */
+:root{color-scheme:dark;--cyan:#3ef0ff;--amber:#ffb547;--violet:#a78bfa;--claude:#e07a5f;--ink:#dff6ff;--dim:rgba(223,246,255,.7);--mono:"Cascadia Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#050b18;overflow-x:clip}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,rgba(62,240,255,.16),transparent 55%),radial-gradient(ellipse at 15% 85%,rgba(224,122,95,.14),transparent 45%),radial-gradient(ellipse at 85% 80%,rgba(167,139,250,.16),transparent 45%),#050b18}
+.sky::before{content:"";position:absolute;left:-50%;right:-50%;bottom:-10%;height:60%;background:repeating-linear-gradient(90deg,rgba(62,240,255,.12) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(62,240,255,.12) 0 1px,transparent 1px 60px);transform:perspective(500px) rotateX(62deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000,transparent 85%);animation:floor 6s linear infinite}
+@keyframes floor{to{background-position:0 60px,0 60px}}
+.sky::after{content:"";position:absolute;inset:0;opacity:.6;background-image:radial-gradient(1px 1px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#9ff,transparent),radial-gradient(1.5px 1.5px at 70% 15%,#fff,transparent),radial-gradient(1px 1px at 85% 55%,#c9b8ff,transparent),radial-gradient(1px 1px at 55% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 20% 45%,#ffd2c2,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.2}}
+.wrap{max-width:1000px;margin:0 auto;padding:clamp(28px,6vh,64px) max(4vw,16px) 56px}
+h1{font:700 clamp(34px,5.5vw,52px)/1.05 system-ui,sans-serif;margin:0 0 12px;color:#fff;text-wrap:balance}
+.lede{font-size:18px;max-width:60ch;color:var(--dim);margin:0 0 22px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;border:1px solid rgba(62,240,255,.5);background:rgba(8,22,40,.75);color:#fff;text-decoration:none;font-weight:600}
+.btn:hover{background:rgba(62,240,255,.15)}
+.btn.primary{border-color:var(--cyan);box-shadow:0 0 18px rgba(62,240,255,.3)}
+.btn svg,.ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a:focus-visible,button:focus-visible,.gal:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none;margin-top:34px;border-radius:12px}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:12px;border:1px solid rgba(62,240,255,.4);box-shadow:0 0 40px rgba(62,240,255,.15);background:#050b18}
+.gal figcaption{margin-top:10px;font-size:15px;color:var(--dim)}
+.galnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(223,246,255,.25)}.dots i.on{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.galnav small{color:rgba(223,246,255,.5);font-size:13px}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(62,240,255,.45);background:rgba(8,22,40,.75);color:#fff;cursor:pointer}
+.ib:hover{background:rgba(62,240,255,.15)}
+h2{font:12px var(--mono);letter-spacing:.2em;color:var(--cyan);margin:48px 0 14px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:12px}
+.feat{padding:14px 16px;border:1px solid rgba(62,240,255,.25);border-radius:12px;background:rgba(8,22,40,.7)}
+.feat b{display:block;color:#fff;margin-bottom:4px}
+.feat p{margin:0;font-size:15px;color:var(--dim)}
+.k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}
+.route{padding:18px;border:1px solid rgba(62,240,255,.3);border-radius:12px;background:rgba(8,22,40,.78)}
+.route h3{margin:0 0 4px;font-size:19px;color:#fff}
+.route .who{margin:0 0 12px;font-size:14px;color:var(--amber)}
+ol{margin:0;padding-left:22px;display:grid;gap:8px}
+li{padding-left:4px}
+code{font:13.5px var(--mono);color:#fff;overflow-wrap:anywhere}
+blockquote{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--cyan);background:rgba(62,240,255,.06);border-radius:0 8px 8px 0;font-size:14.5px}
+.copy{margin-top:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid rgba(62,240,255,.45);background:rgba(8,22,40,.75);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer}
+.need{margin-top:16px;font-size:15px;color:var(--dim);padding:14px 16px;border-left:3px solid var(--amber);background:rgba(255,181,71,.06);border-radius:0 10px 10px 0}
+.need p{margin:0 0 6px}.need p:last-child{margin:0}
+footer{margin-top:44px;font-size:13px;color:rgba(223,246,255,.5)}
+footer a{color:var(--cyan)}
+@media(prefers-reduced-motion:reduce){.sky::before,.sky::after{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+<main class="wrap">
+  <h1>Claude Sessions</h1>
+  <p class="lede">A desktop app that shows every Claude Code session on your computer, live, wired to one animated dashboard with your plan usage beside it. Click a session to carry on in a terminal window right inside the app.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/mintoantony/claude-sessions-app#use-it-outside-the-organization"><svg><use href="#i-gh"/></svg>Get it on GitHub</a>
+    <a class="btn" href="https://github.com/mintoantony/claude-sessions-app/archive/refs/heads/main.zip"><svg><use href="#i-dl"/></svg>Download ZIP</a>
+  </div>
+
+  <div class="gal" id="gal" tabindex="0" aria-label="Screenshots">
+    <figure><img src="shots/1-dashboard.webp" alt="Dashboard: five sessions wired to the super-boss robot, with telemetry and plan usage panels" width="1280" height="800"><figcaption>The dashboard: each live session wired to super-boss, with plan usage and session counts.</figcaption></figure>
+    <figure><img src="shots/2-float.webp" alt="Two sessions open as floating terminal windows over the dashboard" width="1280" height="800" loading="lazy"><figcaption>Click a session to open it in a terminal window. Drag and resize as many as you like.</figcaption></figure>
+    <figure><img src="shots/3-row.webp" alt="Three session terminals side by side in a row" width="1280" height="800" loading="lazy"><figcaption>Arrange them in a row, a stack or tabs with one click.</figcaption></figure>
+    <figure><img src="shots/4-past.webp" alt="Past sessions pop-up listing earlier prompts and folders" width="1280" height="800" loading="lazy"><figcaption>Past sessions: reopen any of them in the app, or in TermHost or your terminal.</figcaption></figure>
+  </div>
+  <div class="galnav"><div class="dots" id="dots"></div><small>Screenshots use sample sessions.</small>
+    <span style="display:flex;gap:8px"><button class="ib" id="prev" aria-label="Previous screenshot" title="Previous"><svg><use href="#i-prev"/></svg></button><button class="ib" id="next" aria-label="Next screenshot" title="Next"><svg><use href="#i-next"/></svg></button></span></div>
+
+  <h2>WHAT IT DOES</h2>
+  <div class="feats">
+    <div class="feat"><b>Every session at a glance</b><p><span class="k" style="background:var(--cyan)"></span>running, <span class="k" style="background:var(--amber)"></span>waiting for you, <span class="k" style="background:var(--violet)"></span>idle, each with the task it claimed in super-boss.</p></div>
+    <div class="feat"><b>Plan usage</b><p>Your 5-hour and 7-day limits with reset countdowns, read from Claude Code's status line.</p></div>
+    <div class="feat"><b>Terminals inside the app</b><p>Open sessions as floating windows, tabs, a stack or a single row, and type straight into them.</p></div>
+    <div class="feat"><b>Past sessions</b><p>Pick any earlier conversation and resume it, in the app or in TermHost, PowerShell or Terminal.</p></div>
+  </div>
+
+  <h2>INSTALL</h2>
+  <div class="routes">
+    <section class="route">
+      <h3>Publish your own copy</h3>
+      <p class="who">For everyone</p>
+      <ol>
+        <li>Install the <a href="https://claude.ai/download" style="color:var(--cyan)">Claude desktop app</a> for Mac or Windows, and Claude Code.</li>
+        <li>Get the files: <code>git clone https://github.com/mintoantony/claude-sessions-app</code>, or Download ZIP above.</li>
+        <li>Start Claude Code in that folder and ask:
+          <blockquote id="prompt">Publish index.html and the shots folder as a new artifact titled "Claude Sessions", then declare the desktop capability on it.</blockquote>
+          <button class="copy" id="copy">Copy prompt</button></li>
+        <li>Open the link it gives you in the Claude desktop app, click <b>Install as app</b>, then <b>Allow access</b> in the app.</li>
+      </ol>
+    </section>
+    <section class="route">
+      <h3>Install the shared app</h3>
+      <p class="who">For members of the author's organization</p>
+      <ol>
+        <li>Open the Claude Sessions link you were sent, in the Claude desktop app.</li>
+        <li>Click <b>Install as app</b>.</li>
+        <li>Open Claude Sessions from the Start menu, the Dock or Applications.</li>
+        <li>Click <b>Allow access</b>, then <b>Allow</b> in Claude's dialog.</li>
+      </ol>
+    </section>
+  </div>
+  <div class="need">
+    <p><b style="color:#fff">Why your own copy?</b> The app reads <code>~/.claude</code> and runs terminals, so it needs full access to the computer. Claude allows that only for apps made in your own organization, and never for a publicly shared one. This page runs nothing on your computer.</p>
+    <p>You need Claude Code with <code>claude</code> on your PATH. TermHost (Windows) and the super-boss skill are optional.</p>
+  </div>
+  <footer>Source and changes: <a href="https://github.com/mintoantony/claude-sessions-app">github.com/mintoantony/claude-sessions-app</a></footer>
+</main>
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const gal = $('#gal'), figs = [...gal.children];
+  $('#dots').innerHTML = figs.map(() => '<i></i>').join('');
+  const step = () => figs[1].offsetLeft - figs[0].offsetLeft, at = () => Math.round(gal.scrollLeft / step());
+  const dots = () => [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i === at()));
+  const go = i => { gal.scrollLeft = ((i + figs.length) % figs.length) * step(); dots(); };
+  gal.addEventListener('scroll', dots); dots();
+  $('#prev').onclick = () => go(at() - 1); $('#next').onclick = () => go(at() + 1);
+  gal.onkeydown = e => { if (e.key === 'ArrowLeft') go(at() - 1); if (e.key === 'ArrowRight') go(at() + 1); };
+  $('#copy').onclick = () => navigator.clipboard.writeText($('#prompt').textContent).then(() => $('#copy').textContent = 'Copied', () => $('#copy').textContent = 'Select the text to copy it');
+}
+</script>
+</body>
+</html>
