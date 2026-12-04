@@ -36,8 +36,9 @@ Full access is only allowed for people in the artifact owner's organization.
 
 ## Use it outside the organization
 
-Claude only lets an app have full access when the artifact was made in your own organization,
-and it never allows an app with full access to be shared publicly. So instead of installing the
+Claude lets an app have full access only when it was made in your own organization, unless
+Anthropic has approved the app's author. This app's author is not approved, so it cannot be
+shared publicly and people outside the organization cannot allow its full access. So instead of installing the
 original, publish your own copy. It is then yours, and full access works.
 
 1. Install the [Claude desktop app](https://claude.ai/download) for Mac or Windows, and
