@@ -5,6 +5,8 @@ around the super-boss robot, like the Dashboard in TermHost.
 
 Artifact: https://claude.ai/artifact/CDk8dV3KydzJ62tX2BG64A
 
+![Dashboard](shots/1-dashboard.webp)
+
 ## What it does
 
 - Shows each live Claude Code session wired to the robot in the middle. Cyan is running, amber is
@@ -15,6 +17,12 @@ Artifact: https://claude.ai/artifact/CDk8dV3KydzJ62tX2BG64A
 - Past sessions: a pop-up list from `~/.claude/history.jsonl`. Open one inside the app, or in
   TermHost when it is installed, otherwise PowerShell (Windows) or Terminal (Mac).
 - Click the robot to open a Super Boss session that sums up the other sessions.
+
+| Floating windows | Side by side | Past sessions |
+|---|---|---|
+| ![Floating windows](shots/2-float.webp) | ![Row layout](shots/3-row.webp) | ![Past sessions](shots/4-past.webp) |
+
+Screenshots use sample sessions.
 
 ## Install
 
@@ -35,5 +43,5 @@ Full access is only allowed for people in the artifact owner's organization.
 
 ## Changing it
 
-The whole app is `index.html`. Publish a new version to the artifact after a change; every
+The whole app is `index.html`. Publish `index.html` and `shots/` to the artifact after a change; every
 installed copy updates, and each person allows full access again for the new version.
